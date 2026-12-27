@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Vaidika Drishti</title>
+  <style>
+    :root {
+      --bg: #0f0810;
+      --card: #1a0f1c;
+      --border: rgba(255, 209, 102, 0.28);
+      --gold: #ffd166;
+      --gold-soft: #ffe8b0;
+      --text: #f3edf2;
+      --muted: #c2b6c2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+      background: radial-gradient(circle at top, #271224 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 32px 16px 64px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 28px 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--card);
+      margin-bottom: 24px;
+    }
+    header h1 { margin: 0 0 8px; color: var(--gold); font-size: 1.9rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    nav { margin-top: 14px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    nav a {
+      color: var(--gold-soft);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+    nav a:hover { background: rgba(255, 209, 102, 0.12); }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    h2 { margin: 0 0 10px; color: var(--gold); font-size: 1.2rem; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin-bottom: 6px; }
+    a { color: var(--gold-soft); }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88rem;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Privacy Policy</h1>
+      <p><strong>Vaidika Drishti (వైదిక దృష్టి)</strong> — Instagram Reels Automation App<br>Effective Date: December 27, 2026</p>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="data-deletion.html">Data Deletion Instructions</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>1. Overview &amp; Scope</h2>
+      <p>Vaidika Drishti is a single-owner content automation application created to research, script, narrate, render, quality-check, and (when explicitly enabled by the owner) publish educational Sanatana Dharma Reels to the official <strong>@vaidikadrusti</strong> Instagram account.</p>
+      <p>This app does <strong>not</strong> offer public user registration, end-user logins, advertisements, or third-party data brokerage.</p>
+    </section>
+
+    <section>
+      <h2>2. Data We Collect &amp; Process</h2>
+      <ul>
+        <li><strong>Owner Account Credentials (Secrets):</strong> Instagram access token, Instagram professional account ID, and AI API keys stored exclusively as encrypted environment secrets (<code>GITHUB_SECRETS</code> / local <code>.env</code>). Secrets are never committed to source control or displayed publicly.</li>
+        <li><strong>Content &amp; Production Metadata:</strong> Topic catalogues, Telugu scripts, Sanskrit reference texts, generated audio/video metadata, subtitle timings, SHA-256 content fingerprints, QA reports, and API usage counters.</li>
+        <li><strong>Own-Account Instagram Insights:</strong> For Reels published by our own account only, the app may retrieve aggregate media metrics via the official Instagram Graph API (<code>v21.0</code>): <code>views</code>, <code>reach</code>, <code>likes</code>, <code>comments</code>, <code>shares</code>, <code>saved</code>, and <code>ig_reels_avg_watch_time</code>.</li>
+        <li><strong>No Public User Profiling:</strong> The app does not scrape Instagram, collect passwords, store followers' private profiles, or process direct messages.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Official Instagram / Meta API Usage</h2>
+      <p>All Instagram interactions use the official Meta/Instagram Graph API (<code>graph.instagram.com/v21.0</code> for Instagram Login flow or <code>graph.facebook.com/v21.0</code> for Facebook Login flow). Publishing is disabled by default (<code>AUTO_PUBLISH=false</code>) and requires explicit owner approval.</p>
+    </section>
+
+    <section>
+      <h2>4. Third-Party Services &amp; AI Processing</h2>
+      <ul>
+        <li><strong>Google Gemini API</strong> (<code>gemini-2.5-flash</code>, <code>gemini-3.8-flash-tts</code>): Used to verify/generate scene plans and synthesize Telugu narration audio.</li>
+        <li><strong>Groq API</strong> (<code>openai/gpt-oss-120b</code>): Used to draft Telugu narration scripts, descriptions, captions, and hashtags, and as an optional fallback for scene planning.</li>
+        <li><strong>GitHub Actions:</strong> Runs automated rendering pipelines (FFmpeg, Playwright Chromium, Node.js, Python) on isolated ephemeral Linux runners (<code>ubuntu-24.04</code>).</li>
+        <li><strong>Optional Supabase PostgreSQL:</strong> If configured by the owner, stores job state and aggregate Reel analytics with Row-Level Security (RLS). Otherwise, state is stored in local SQLite / versioned JSON files.</li>
+      </ul>
+      <p>We do <strong>not</strong> sell, rent, or trade any data to third parties. Prompts sent to Gemini or Groq contain only spiritual/educational content production text, not personal end-user data.</p>
+    </section>
+
+    <section>
+      <h2>5. Data Retention</h2>
+      <ul>
+        <li><strong>Draft Reels, Previews &amp; CI Artifacts:</strong> Automatically expired after <strong>7 days</strong> (GitHub Actions artifact retention).</li>
+        <li><strong>Failed Job Diagnostics:</strong> Retained for up to <strong>14 days</strong> for debugging and recovery.</li>
+        <li><strong>Published Content Metadata &amp; Aggregate Analytics:</strong> Retained for up to <strong>365 days</strong> (topic history and SHA-256 deduplication fingerprints are kept longer to prevent repeating content).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Security &amp; Access Controls</h2>
+      <p>API keys and tokens are redacted from logs, stored only in encrypted secrets, and protected by zero-cost budget caps and emergency stop controls. No automated service publishes content without owner approval.</p>
+    </section>
+
+    <section>
+      <h2>7. Your Rights &amp; Data Deletion</h2>
+      <p>To revoke Instagram permissions or request deletion of any stored data, please follow our <a href="data-deletion.html">User Data Deletion Instructions</a>.</p>
+    </section>
+
+    <section>
+      <h2>8. Contact</h2>
+      <p>Owner / Developer: <strong>RohithSai2004</strong><br>
+      Verified GitHub Contact Email: <a href="mailto:121049099+RohithSai2004@users.noreply.github.com">121049099+RohithSai2004@users.noreply.github.com</a><br>
+      Privacy Requests: <a href="https://github.com/RohithSai2004/vaidika-drusti-legal/issues">Open a Privacy / Data Request Issue</a></p>
+    </section>
+
+    <footer>
+      &copy; 2026 Vaidika Drishti (వైదిక దృష్టి). All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>
